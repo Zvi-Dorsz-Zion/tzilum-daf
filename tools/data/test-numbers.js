@@ -1,8 +1,8 @@
 /* בדיקת קריאת הדף והעמוד על ראשי דפים מעוותים, ממסכתות שלא שימשו לבניית הדוגמאות.
    שימוש: node test-numbers.js <תיקיית נתונים> <קובץ דוגמאות> <מספר בדיקות> <זרע> <רמת קושי 1-3> */
-const fs = require('fs'), path = require('path'), V = require('../plugin/js/vision.js');
+const fs = require('fs'), path = require('path'), V = require('../../plugin/js/vision.js');
 const [dir, tpl, N, seed, lvl] = process.argv.slice(2), L = +lvl;
-const Loc = require('../plugin/js/locate.js');
+const Loc = require('../../plugin/js/locate.js');
 const raw = require(path.resolve(tpl)), T = {};
 for (const k in raw) T[k] = { w: raw[k].w, d: Float32Array.from(Buffer.from(raw[k].d, 'base64'), (v) => v / 255) };
 const meta = JSON.parse(fs.readFileSync(path.join(dir, 'strips.json'), 'utf8')), fd = fs.openSync(path.join(dir, 'strips.bin'), 'r');

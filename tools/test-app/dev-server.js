@@ -1,6 +1,6 @@
 /* שרת פיתוח מקומי: מגיש את plugin/ ואת תיקיית הבדיקות, ושומר תוצאות. node dev-server.js <תיקיית בדיקות> [פורט] */
 const http = require('http'), fs = require('fs'), path = require('path');
-const P = path.join(__dirname, '..'), T = path.resolve(process.argv[2]), port = +process.argv[3] || 8766;
+const P = path.join(__dirname, '../..'), T = path.resolve(process.argv[2]), port = +process.argv[3] || 8766;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);

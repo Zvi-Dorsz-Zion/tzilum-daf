@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8"><base href="/plugin/"><title>זיהוי נוסח הכותרות</title>
+<!-- פותחים דרך test-app/dev-server.js בכתובת /tools/data/header-ocr.html. קורא hdr.json ו-hdr.bin ושומר hdr_out.json בתיקיית הנתונים. -->
+<body><p id="p">טוען</p>
+<script>window.DafNumbers = {}; window.DafShas = [];</script>
+<script src="/plugin/js/scan.js"></script>
+<script>
+(async () => {
+  const J = await (await fetch('/t/hdr.json')).json(), B = new Uint8Array(await (await fetch('/t/hdr.bin')).arrayBuffer());
+  let n = 0;
+  for (const x of J) {
+    x.t = [];
+    for (const [w, h, o] of x.im) x.t.push((await Scan.ocr({ w, h, d: B.subarray(o, o + w * h) }, '7')).trim());
+    delete x.im; document.getElementById('p').textContent = ++n + ' / ' + J.length;
+  }
+  await fetch('/t/hdr_out.json', { method: 'POST', body: JSON.stringify(J) });
+  document.getElementById('p').textContent = 'הסתיים';
+})();
+</script></body></html>

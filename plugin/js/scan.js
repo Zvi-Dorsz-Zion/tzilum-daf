@@ -175,5 +175,5 @@
     return V.sampleRotated(g, cx, line.fit.a * cx + line.fit.b, line.fit.a, x1 - x0, line.h * 3.4, Math.min(1.5, 1000 / (x1 - x0)));
   }
 
-  window.Scan = { scan, toCanvas, warm: () => getWorker().catch(() => {}) };
+  window.Scan = { scan, ocr, toCanvas, warm: () => getWorker().catch(() => {}) };
 })();

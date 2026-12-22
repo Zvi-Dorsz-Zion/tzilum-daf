@@ -17,5 +17,5 @@ for m,v in S.items():
         if name!=n: log.append(f'{m} {o["k"]+1}: {n} → {name}')
         ps.append([name,O[o['k']],o['from'],o['to']])
     res.append({'m':m,'a':base,'z':base+len(v['pages'])-1,'p':ps})
-open(out,'w',encoding='utf8',newline='\n').write('/* נוצר על ידי tools/build-perakim.py — אין לערוך ידנית. מיקום = דף×2, ועוד 1 לעמוד ב. */\n(function(r){var S='+json.dumps(res,ensure_ascii=False,separators=(',',':'))+';if(typeof module!=="undefined"&&module.exports)module.exports=S;else r.DafShas=S;})(typeof window!=="undefined"?window:globalThis);\n')
+open(out,'w',encoding='utf8',newline='\n').write('/* נוצר על ידי tools/data/build-perakim.py — אין לערוך ידנית. מיקום = דף×2, ועוד 1 לעמוד ב. */\n(function(r){var S='+json.dumps(res,ensure_ascii=False,separators=(',',':'))+';if(typeof module!=="undefined"&&module.exports)module.exports=S;else r.DafShas=S;})(typeof window!=="undefined"?window:globalThis);\n')
 print(len(res),sum(len(r['p']) for r in res));print(' ; '.join(log))

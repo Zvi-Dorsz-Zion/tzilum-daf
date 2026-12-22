@@ -1,7 +1,7 @@
 /* בונה את plugin/js/data-numbers.js: תמונת ממוצע לכל מספר דף, מתוך ראשי הדפים של קובצי ה-PDF.
    שימוש: node build-templates.js <תיקיית נתונים> <קובץ פלט> [even|all] [חלק] [מספר חלקים]
    התיקייה מכילה strips.json (‏[מסכת, אינדקס, רוחב, גובה, היסט]) ו-strips.bin. */
-const fs = require('fs'), path = require('path'), V = require('../plugin/js/vision.js');
+const fs = require('fs'), path = require('path'), V = require('../../plugin/js/vision.js');
 const [dir, out, mode] = process.argv.slice(2);
 const meta = JSON.parse(fs.readFileSync(path.join(dir, 'strips.json'), 'utf8')), fd = fs.openSync(path.join(dir, 'strips.bin'), 'r');
 const names = [...new Set(meta.map((m) => m[0]))], acc = {}, stat = { ok: 0, noline: 0, nocluster: 0, amudOk: 0, amudBad: 0, amudNone: 0 }, miss = [];
@@ -32,4 +32,4 @@ for (const daf in acc) {
   T[daf] = { w: mw, n: L.length, d: Buffer.from(avg(L).map((v) => Math.round(Math.min(1, v) * 255))).toString('base64') };
 }
 console.log(JSON.stringify(stat), 'דפים:', Object.keys(T).length, 'חריגים שסוננו:', dropped, 'חסרים:', Array.from({ length: 175 }, (_, k) => k + 2).filter((k) => !T[k]).join(','), miss.join(' | '), (Date.now() - t0) + 'ms');
-fs.writeFileSync(out, '/* נוצר על ידי tools/build-templates.js — אין לערוך ידנית. */\n(function(r){var T=' + JSON.stringify(T) + ';if(typeof module!=="undefined"&&module.exports)module.exports=T;else r.DafNumbers=T;})(typeof window!=="undefined"?window:globalThis);\n');
+fs.writeFileSync(out, '/* נוצר על ידי tools/data/build-templates.js — אין לערוך ידנית. */\n(function(r){var T=' + JSON.stringify(T) + ';if(typeof module!=="undefined"&&module.exports)module.exports=T;else r.DafNumbers=T;})(typeof window!=="undefined"?window:globalThis);\n');

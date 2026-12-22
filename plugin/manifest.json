@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.tzilumdaf.plugin",
   "name": "פתיחה בצילום",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "מצלמים את ראש דף הגמרא, והספר נפתח באותו דף ועמוד: הגמרא, או המפרש שפתוח אצלכם. עובד בלי אינטרנט.",
   "author": "צבי דורש ציון",
   "homepage": "https://github.com/Zvi-Dorsz-Zion/tzilum-daf",
