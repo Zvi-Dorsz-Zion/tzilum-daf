@@ -1,0 +1,11 @@
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# מפתח החתימה: לגבות בנפרד, לא להעלות
+android/signing/
+*.apk
+*.otzplugin
+גרסאות ישנות/
+node_modules/
+.claude/

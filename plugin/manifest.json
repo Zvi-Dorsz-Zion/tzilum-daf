@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "com.tzilumdaf.plugin",
+  "name": "פתיחה בצילום",
+  "version": "1.1.0",
+  "description": "מצלמים את ראש דף הגמרא, והספר נפתח באותו דף ועמוד: הגמרא, או המפרש שפתוח אצלכם. עובד בלי אינטרנט.",
+  "author": "צבי דורש ציון",
+  "homepage": "https://github.com/Zvi-Dorsz-Zion/tzilum-daf",
+  "stability": "beta",
+  "entrypoint": "index.html",
+  "icon": "icon/icon.png",
+  "minAppVersion": "0.9.98.1",
+  "sdkVersion": "1.x",
+  "permissions": [
+    "app.open_url",
+    "app.startup_contributions",
+    "fs.user_files.read",
+    "library.books.read",
+    "library.content.read",
+    "navigation.write",
+    "network.localhost",
+    "reader.open",
+    "reader.toolbar",
+    "search.field_actions"
+  ],
+  "network": {
+    "enabled": true,
+    "required": false,
+    "allowlist": ["http://127.0.0.1:45881"]
+  },
+  "contributes": {
+    "toolTab": {
+      "title": "פתיחה בצילום",
+      "order": 310,
+      "defaultPinned": true,
+      "iconName": "camera_24_regular"
+    },
+    "startup": {
+      "toolbarItems": [
+        {
+          "id": "open-by-photo",
+          "type": "button",
+          "title": "פתיחת הספר הזה לפי צילום דף",
+          "icon": "camera_24_regular",
+          "contexts": ["reader-text"],
+          "openPlugin": true
+        }
+      ],
+      "searchFieldActions": [
+        {
+          "id": "find-by-photo",
+          "title": "איתור לפי צילום דף",
+          "icon": "camera_24_regular",
+          "fields": ["findRef"]
+        }
+      ]
+    }
+  }
+}

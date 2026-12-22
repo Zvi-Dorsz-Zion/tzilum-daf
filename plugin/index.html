@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פתיחה בצילום</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><h1>פתיחה בצילום</h1></header>
+  <main>
+    <div class="page">
+      <label class="field"><span>איזה ספר לפתוח</span><select id="target" class="input"></select></label>
+
+      <div class="actions">
+        <button id="shoot" class="btn main big" type="button" hidden>צילום</button>
+        <button id="pick" class="btn main big" type="button">בחירת תמונה</button>
+      </div>
+
+      <section id="busy" class="card" aria-live="polite" hidden>
+        <div class="wait"><span class="spin"></span><span id="busyText"></span></div>
+        <button id="cancel" class="btn" type="button">ביטול</button>
+      </section>
+
+      <section id="result" class="card" aria-live="polite" hidden>
+        <canvas id="strip" aria-hidden="true"></canvas>
+        <h2 id="resTitle"></h2>
+        <p id="resNote" class="note"></p>
+        <div id="options" class="row"></div>
+      </section>
+
+      <section id="manual" class="card" hidden>
+        <h2>תיקון או בחירה ידנית</h2>
+        <div class="grid">
+          <label class="field"><span>מסכת</span><select id="mMasechet" class="input"></select></label>
+          <label class="field"><span>דף</span><select id="mDaf" class="input"></select></label>
+          <label class="field"><span>עמוד</span><select id="mAmud" class="input"><option value="a">א</option><option value="b">ב</option></select></label>
+        </div>
+        <button id="mOpen" class="btn main" type="button">פתיחה</button>
+      </section>
+
+      <section id="helper" class="card" hidden>
+        <h2>צילום ישר מכאן</h2>
+        <p class="note">כדי לצלם מתוך אוצריא מתקינים את אפליקציית העזר "מצלמת דף" ומאשרים בה הגדרה חד-פעמית. בלעדיה אפשר לבחור תמונה שמורה.</p>
+        <div class="row">
+          <button id="getApp" class="btn main" type="button">הורדת האפליקציה</button>
+          <button id="copyApp" class="btn" type="button">העתקת הקישור</button>
+          <button id="camOn" class="btn" type="button">התקנתי, להפעיל צילום</button>
+        </div>
+        <p id="appLink" class="note link"></p>
+      </section>
+
+      <p class="note tip">מצלמים כך שייראו מספר הדף ושם המסכת שבראש הדף.</p>
+    </div>
+  </main>
+</div>
+<script src="js/theme.js"></script>
+<script src="js/data-numbers.js"></script>
+<script src="js/data-shas.js"></script>
+<script src="js/data-rif.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/locate.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/library.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
